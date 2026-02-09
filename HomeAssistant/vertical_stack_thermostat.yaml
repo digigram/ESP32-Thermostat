@@ -1,0 +1,100 @@
+type: vertical-stack
+cards:
+  - type: custom:better-thermostat-ui-card
+    entity: climate.esp32_thermostat_esp32_thermostat
+  - type: gauge
+    entity: sensor.esp32_thermostat_thermostat_humidity
+    name: Humidity
+    unit: "%"
+    severity:
+      green: 0
+      yellow: 60
+      red: 70
+    min: 0
+    max: 100
+    needle: true
+  - type: conditional
+    conditions:
+      - entity: climate.esp32_thermostat_esp32_thermostat
+        state: cool
+    card:
+      type: entities
+      title: Cooling Fan Control
+      entities:
+        - entity: sensor.esp32_thermostat_thermostat_fan_speed
+          name: Current Fan Speed
+          icon: mdi:fan
+        - type: attribute
+          entity: climate.esp32_thermostat_esp32_thermostat
+          attribute: fan_mode
+          name: Fan Mode
+          icon: mdi:fan-cog
+        - type: buttons
+          entities:
+            - entity: climate.esp32_thermostat_esp32_thermostat
+              name: Quiet
+              icon: mdi:fan-speed-1
+              tap_action:
+                action: call-service
+                service: mqtt.publish
+                service_data:
+                  topic: homeassistant/climate/thermostat/fan_mode/set
+                  payload: quiet
+            - entity: climate.esp32_thermostat_esp32_thermostat
+              name: Normal
+              icon: mdi:fan-speed-2
+              tap_action:
+                action: call-service
+                service: mqtt.publish
+                service_data:
+                  topic: homeassistant/climate/thermostat/fan_mode/set
+                  payload: normal
+            - entity: climate.esp32_thermostat_esp32_thermostat
+              name: Blast
+              icon: mdi:fan-speed-3
+              tap_action:
+                action: call-service
+                service: mqtt.publish
+                service_data:
+                  topic: homeassistant/climate/thermostat/fan_mode/set
+                  payload: blast
+  - type: conditional
+    conditions:
+      - entity: climate.esp32_thermostat_esp32_thermostat
+        state: fan_only
+    card:
+      type: entities
+      title: Fan Speed Control
+      entities:
+        - entity: input_number.fan_speed_slider
+          name: Fan Speed
+          icon: mdi:fan
+        - type: buttons
+          entities:
+            - entity: input_number.fan_speed_slider
+              name: Quiet
+              icon: mdi:fan-speed-1
+              tap_action:
+                action: call-service
+                service: input_number.set_value
+                service_data:
+                  entity_id: input_number.fan_speed_slider
+                  value: 10
+            - entity: input_number.fan_speed_slider
+              name: Normal
+              icon: mdi:fan-speed-2
+              tap_action:
+                action: call-service
+                service: input_number.set_value
+                service_data:
+                  entity_id: input_number.fan_speed_slider
+                  value: 20
+            - entity: input_number.fan_speed_slider
+              name: Blast
+              icon: mdi:fan-speed-3
+              tap_action:
+                action: call-service
+                service: input_number.set_value
+                service_data:
+                  entity_id: input_number.fan_speed_slider
+                  value: 50

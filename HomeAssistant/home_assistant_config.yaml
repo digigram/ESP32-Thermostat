@@ -1,0 +1,121 @@
+# Home Assistant Configuration for ESP32 Thermostat
+# Add these entities to your configuration.yaml file
+
+# MQTT Number entities for configuring thermostat parameters
+# These allow you to tune the fan mode behavior without re-uploading code to the ESP32
+
+mqtt:
+  sensor:
+    # Current Fan Speed Sensor
+    # Displays the actual fan speed percentage from the ESP32
+    - name: "Thermostat Fan Speed"
+      unique_id: "esp32_thermostat_fan_speed"
+      state_topic: "homeassistant/climate/thermostat/fan"
+      unit_of_measurement: "%"
+      icon: mdi:fan
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    # Current Humidity Sensor
+    # Displays the actual humidity percentage from the DHT22 sensor
+    - name: "Thermostat Humidity"
+      unique_id: "esp32_thermostat_humidity"
+      state_topic: "homeassistant/climate/thermostat/humidity"
+      unit_of_measurement: "%"
+      device_class: humidity
+      icon: mdi:water-percent
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+  number:
+    # Cool Mode Configuration - Temperature Delta Mappings
+    # These control how aggressively the fan responds to temperature differences in Cool mode
+
+    - name: "Thermostat Quiet Delta"
+      unique_id: "esp32_thermostat_quiet_delta"
+      state_topic: "homeassistant/climate/thermostat/config/quiet_delta"
+      command_topic: "homeassistant/climate/thermostat/config/quiet_delta/set"
+      min: 1
+      max: 30
+      step: 0.5
+      unit_of_measurement: "°C"
+      mode: box
+      icon: mdi:thermometer-chevron-down
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    - name: "Thermostat Normal Delta"
+      unique_id: "esp32_thermostat_normal_delta"
+      state_topic: "homeassistant/climate/thermostat/config/normal_delta"
+      command_topic: "homeassistant/climate/thermostat/config/normal_delta/set"
+      min: 1
+      max: 30
+      step: 0.5
+      unit_of_measurement: "°C"
+      mode: box
+      icon: mdi:thermometer
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    - name: "Thermostat Blast Delta"
+      unique_id: "esp32_thermostat_blast_delta"
+      state_topic: "homeassistant/climate/thermostat/config/blast_delta"
+      command_topic: "homeassistant/climate/thermostat/config/blast_delta/set"
+      min: 1
+      max: 30
+      step: 0.5
+      unit_of_measurement: "°C"
+      mode: box
+      icon: mdi:thermometer-chevron-up
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    # Fan Only Mode Configuration - Fixed Fan Speeds
+    # These control the fan speed percentages for each preset in Fan_Only mode
+
+    - name: "Thermostat Quiet Speed"
+      unique_id: "esp32_thermostat_quiet_speed"
+      state_topic: "homeassistant/climate/thermostat/config/quiet_speed"
+      command_topic: "homeassistant/climate/thermostat/config/quiet_speed/set"
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      mode: slider
+      icon: mdi:fan-speed-1
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    - name: "Thermostat Normal Speed"
+      unique_id: "esp32_thermostat_normal_speed"
+      state_topic: "homeassistant/climate/thermostat/config/normal_speed"
+      command_topic: "homeassistant/climate/thermostat/config/normal_speed/set"
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      mode: slider
+      icon: mdi:fan-speed-2
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"
+
+    - name: "Thermostat Blast Speed"
+      unique_id: "esp32_thermostat_blast_speed"
+      state_topic: "homeassistant/climate/thermostat/config/blast_speed"
+      command_topic: "homeassistant/climate/thermostat/config/blast_speed/set"
+      min: 0
+      max: 100
+      step: 1
+      unit_of_measurement: "%"
+      mode: slider
+      icon: mdi:fan-speed-3
+      device:
+        identifiers: ["esp32_thermostat_001"]
+        name: "ESP32 Thermostat"

@@ -1,0 +1,73 @@
+
+
+COMPLETED UPGRADES:
+==================
+✓ 0.9" OLED display to show temp, set temp, current mode, humidity, WiFi status
+✓ 3 buttons (UP, DOWN, MODE) for local control without Home Assistant
+✓ DHT22 humidity sensor on GPIO18 (with 10kΩ pull-up resistor on data line)
+✓ Humidity-based evaporative cooling control
+✓ Publish humidity to Home Assistant
+✓ Update vertical layouts to display humidity
+
+FUTURE ENHANCEMENTS:
+====================
+
+1. SCHEDULE/TIMER SUPPORT (High Priority)
+   - Weekly schedule (different temps for different times)
+   - Sleep mode timer
+   - Store schedules in ESP32's NVS flash
+   - Home Assistant will handle scheduling, but local scheduling would provide
+     fallback operation if WiFi/MQTT connection is lost
+
+2. WIFI FALLBACK MODE WITH NVS STORAGE (High Priority)
+   - Store last known settings in EEPROM/NVS (targetTemp, mode, fanMode)
+   - Continue operating with local controls if MQTT/WiFi fails
+   - Auto-restore settings on power cycle
+   - Would make thermostat fully autonomous and reliable
+
+3. PIR MOTION SENSOR (Medium Priority)
+   - Auto setback when room is unoccupied (energy savings)
+   - Configurable occupancy timeout
+   - Could adjust fan mode based on occupancy
+   - Integration with Home Assistant for presence detection
+
+4. EXTERNAL OUTDOOR TEMPERATURE PROBE (Medium Priority)
+   - Monitor outdoor temp via second DS18B20 on different GPIO
+   - Better cooling decisions (don't cool when it's cooler outside)
+   - Display indoor/outdoor temperature delta on OLED
+   - Publish to Home Assistant for weather tracking
+
+5. AMBIENT LIGHT SENSOR (Low Priority)
+   - Auto-dim OLED at night (extends display life)
+   - Day/night scheduling trigger
+   - BH1750 or similar I2C light sensor
+   - Could share I2C bus with OLED
+
+6. BUZZER/PIEZO SPEAKER (Low Priority)
+   - Audible feedback for button presses
+   - Alert when temperature sensor fails
+   - Notification when target temperature reached
+   - Low-cost addition with good user experience benefit
+
+7. FILTER/MAINTENANCE REMINDER (Low Priority)
+   - Track pump runtime hours (already tracking in state)
+   - Alert via MQTT and/or OLED display when maintenance needed
+   - Reset button/command after maintenance performed
+   - Could track heater runtime separately
+
+8. TEMPERATURE TREND DISPLAY (Low Priority)
+   - Min/max temps for the day
+   - Rising/falling indicator on OLED
+   - Helps predict when target will be reached
+   - Would require storing temp history in memory
+
+9. ENERGY MONITORING (Low Priority)
+   - Track heater runtime (already partially implemented)
+   - Evap cooler pump runtime tracking (already implemented)
+   - Publish to Home Assistant for energy dashboards
+   - Could add power measurement with current sensor
+
+10. AUTO MODE (Low Priority)
+    - Automatically switch between heat/cool based on current vs target
+    - Would complement existing manual modes
+    - Simple logic: if current < target, use heat; if current > target, use cool

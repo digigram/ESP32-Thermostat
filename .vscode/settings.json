@@ -1,0 +1,12 @@
+{
+    // Arduino compilation settings
+    "arduino.enableCompilationCache": true,
+    "arduino.prebuild": false,
+
+    // Verbose output (optional - comment out if you don't need it)
+    // "arduino.additionalUrls": [],
+
+    // Speed up IntelliSense
+    "C_Cpp.intelliSenseEngine": "Tag Parser",
+    "C_Cpp.intelliSenseEngineFallback": "Disabled"
+}

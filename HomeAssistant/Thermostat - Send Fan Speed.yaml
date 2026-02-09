@@ -1,0 +1,15 @@
+alias: Thermostat - Send Fan Speed
+description: Send fan speed slider value to thermostat via MQTT
+triggers:
+  - entity_id: input_number.fan_speed_slider
+    trigger: state
+conditions:
+  - condition: state
+    entity_id: climate.esp32_thermostat_esp32_thermostat
+    state: fan_only
+actions:
+  - data:
+      topic: homeassistant/climate/thermostat/fan/set
+      payload: "{{ states('input_number.fan_speed_slider') | int }}"
+    action: mqtt.publish
+mode: single

@@ -1,0 +1,16 @@
+alias: Thermostat - Sync Fan Speed to Slider
+description: Update slider when fan speed changes on thermostat
+triggers:
+  - topic: homeassistant/climate/thermostat/fan
+    trigger: mqtt
+conditions:
+  - condition: state
+    entity_id: climate.esp32_thermostat_esp32_thermostat
+    state: fan_only
+actions:
+  - target:
+      entity_id: input_number.fan_speed_slider
+    data:
+      value: "{{ trigger.payload | int }}"
+    action: input_number.set_value
+mode: single

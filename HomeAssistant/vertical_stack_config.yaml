@@ -1,0 +1,50 @@
+# Optional: Dashboard Card for Thermostat Configuration
+# Add this to your dashboard to access all configuration parameters in one place
+
+type: vertical-stack
+cards:
+  - type: gauge
+    entity: sensor.esp32_thermostat_thermostat_fan_speed
+    name: Current Fan Speed
+    unit: "%"
+    min: 0
+    max: 100
+    severity:
+      green: 0
+      yellow: 30
+      red: 70
+    needle: true
+
+  - type: entities
+    title: "Thermostat Cool Mode Settings"
+    show_header_toggle: false
+    entities:
+      - entity: number.esp32_thermostat_thermostat_quiet_delta
+        name: "Quiet Delta (gentle cooling)"
+      - entity: number.esp32_thermostat_thermostat_normal_delta
+        name: "Normal Delta (standard cooling)"
+      - entity: number.esp32_thermostat_thermostat_blast_delta
+        name: "Blast Delta (aggressive cooling)"
+
+  - type: markdown
+    content: |
+      **Temperature Delta:** Controls how the fan speed responds to temperature difference in Cool mode.
+      - **Lower values** = fan runs faster with smaller temperature differences
+      - **Higher values** = fan runs slower with larger temperature differences
+
+      **Example:** If delta is 15°C and room is 3°C above target, fan runs at 20% (3/15×100)
+
+  - type: entities
+    title: "Thermostat Fan Mode Presets"
+    show_header_toggle: false
+    entities:
+      - entity: number.esp32_thermostat_thermostat_quiet_speed
+        name: "Quiet Speed"
+      - entity: number.esp32_thermostat_thermostat_normal_speed
+        name: "Normal Speed"
+      - entity: number.esp32_thermostat_thermostat_blast_speed
+        name: "Blast Speed"
+
+  - type: markdown
+    content: |
+      **Fan Speed Presets:** Fixed fan speeds (0-100%) used in Fan_Only mode when you select each preset.
